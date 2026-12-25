@@ -1,6 +1,6 @@
 # Linux exam practice
 
-Learn and practise `grep`, `sed`, `awk`, `sort`, bash and shell scripts in the browser. There is nothing to install and no account: the page has its own terminal.
+Learn and practise `grep`, `sed`, `awk`, `sort`, bash and shell scripts in the browser. There is nothing to install and no account: press **Terminal** and a practice terminal opens inside the page.
 
 **Open it: https://linux-exam-gym.vercel.app**
 
