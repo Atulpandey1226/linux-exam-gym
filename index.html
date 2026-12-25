@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linux exam practice</title>
+<meta name="claude:search" content="Interactive Linux exam practice site with a bash terminal that runs in the browser. Lessons and 87 checked questions on files, grep, cut, sort, sed, awk and bash scripts, a script editor with tests, a timed mock exam, a daily plan and a cheat sheet. Blue header, white lesson pane beside a dark terminal. Also: command line trainer, shell scripting course, sed and awk tutor.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cantarell:wght@400;700&family=Fira+Code:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#181b21);--ink:light-dark(#15181e,#e9ecf1);--dim:light-dark(#565d69,#a3abb8);--line:light-dark(#d9dde3,#343a45);--soft:light-dark(#eef3fd,#222834);--blue:#1f5fd0;--link:light-dark(#1a53b8,#8fb6ff);--ok:light-dark(#17713a,#6fd694);--bad:light-dark(#b3321b,#ff9a83);--mono:"Fira Code",ui-monospace,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Cantarell,system-ui,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+pre,code,textarea,#t{font-variant-ligatures:none}
+header{background:var(--blue);color:#fff;padding:10px 20px;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}
+header b{font-size:20px}header nav{display:flex;flex-wrap:wrap;gap:2px}header a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:6px;min-height:40px}header a:hover{background:#ffffff22}header a[aria-current]{background:#fff;color:#143f8d}
+#left{margin-left:auto;font-weight:700}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:0}
+#pane{overflow-y:auto;padding:22px 24px 60px}
+h1{font-size:32px;line-height:1.1;margin:0 0 10px}h2{font-size:20px;margin:26px 0 6px}p{margin:0 0 12px;max-width:66ch}
+code{font:.9em var(--mono);background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+a{color:var(--link)}button{font:inherit;min-height:44px;padding:8px 16px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}button:hover{border-color:var(--link)}
+button.go{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}:focus-visible{outline:3px solid #ff9d2e;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none;align-items:center}.top:hover b{color:var(--link)}
+.bar{grid-column:1/-1;height:8px;background:var(--soft);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
+.today{background:var(--soft);padding:14px 16px;border-radius:8px;margin:14px 0}.today p{margin:0}
+.ex{display:flex;gap:8px;align-items:stretch;margin:6px 0}.ex pre{flex:1;margin:0}.ex button{flex:none}
+pre{font:14px/1.5 var(--mono);background:var(--soft);padding:10px 12px;border-radius:7px;overflow-x:auto;margin:8px 0;white-space:pre}
+.qs a{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}.qs a:hover{color:var(--link)}.qs i{flex:none;width:4.6em;font-style:normal;color:var(--dim);font-size:14px;padding-top:2px}.qs .d{color:var(--ok);font-weight:700}.qs .m{color:var(--bad);font-weight:700}
+#msg{padding:12px 14px;border-radius:8px;margin:12px 0;background:var(--soft)}#msg:empty{display:none}#msg.ok{color:var(--ok);font-weight:700}#msg.bad{color:var(--bad)}#msg pre{color:var(--ink);font-weight:400;background:var(--bg)}
+textarea{width:100%;min-height:230px;font:15px/1.5 var(--mono);font-size:16px;background:#1d2027;color:#e8eaee;border:1px solid var(--line);border-radius:8px;padding:12px;tab-size:4;resize:vertical;white-space:pre;overflow-x:auto}
+table{border-collapse:collapse;width:100%}td{padding:7px 10px 7px 0;border-top:1px solid var(--line);vertical-align:top}td:first-child{white-space:nowrap;color:var(--dim)}tr.now td{color:var(--ink);font-weight:700;background:var(--soft)}
+input.find{width:100%;font:16px Cantarell,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);min-height:44px}
+figure{margin:18px 0}figure p{margin:6px 0}pre.out{background:#1d2027;color:#e4e7ec;font-size:13.5px;max-height:260px;overflow:auto}.parts{margin:4px 0 14px;font-size:15.5px}.parts td:first-child{width:34%;white-space:normal;color:var(--ink)}.trap{border:1px solid var(--bad);border-radius:8px;padding:10px 14px}
+details{margin:10px 0}summary{cursor:pointer;min-height:32px}.dim{color:var(--dim);font-size:15px}
+#t{background:#1d2027;color:#e4e7ec;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0}
+#scr{overflow-y:auto;padding:14px 16px;font:14.5px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;cursor:text}
+#in{display:flex}#cmd{flex:1;background:none;border:0;outline:0;color:#fff;font:inherit;font-size:16px;padding:0;margin:0;caret-color:#ff9d2e}
+#keys{display:flex;gap:6px;padding:8px 12px;background:#14161b;overflow-x:auto}#keys button{flex:none;min-width:44px;background:#2a2f39;color:#e4e7ec;border-color:#3b424f;padding:6px 12px;font-family:var(--mono);font-size:15px}
+.c31{color:#ff7a6b}.c32{color:#5fd38a}.c33{color:#f2c55c}.c34{color:#78aaff}.c35{color:#d69af0}.c1{font-weight:600}.er{color:#ffb1a3}
+#ed{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:16px;z-index:5}#ed[hidden]{display:none}#ed>div{background:var(--bg);padding:18px;border-radius:10px;width:min(760px,100%)}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.15fr) minmax(0,1fr)}#pane{padding:16px 16px 30px}h1{font-size:27px}header{padding:4px 12px;gap:0 10px}header b{font-size:16px}header nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto}header a{flex:none;padding:8px}}
+</style></head><body>
+<header><b>Linux exam practice</b><nav id="nav"><a href="#home">Home</a><a href="#mock">Mock exam</a><a href="#review">Weak spots</a><a href="#sheet">Cheat sheet</a></nav><span id="left"></span></header>
+<main><section id="pane" tabindex="-1"></section>
+<section id="t" aria-label="Terminal"><div id="scr"><div id="log"></div><div id="p1"></div><div id="in"><span id="p2"></span><input id="cmd" aria-label="Type a command" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></div></div>
+<div id="keys"></div></section></main>
+<div id="ed" hidden role="dialog" aria-label="Text editor"><div><b id="edn"></b><textarea id="edt" spellcheck="false" autocapitalize="off"></textarea><div class="row"><button class="go" id="eds">Save</button><button id="edc">Close without saving</button><span id="edm"></span></div></div></div>
+<script src="js/core.js"></script><script src="js/commands.js"></script><script src="js/textools.js"></script><script src="js/exercises.js"></script><script src="js/lessons.js"></script><script src="js/app.js"></script>
+</body></html>

@@ -1,0 +1,9 @@
+// Differential test: run the same line here and in real bash, compare output and exit code.
+const {Lab,D,F}=require('./load.cjs'),{spawnSync}=require('child_process'),fs=require('fs'),os=require('os'),path=require('path');
+const files={'emp.csv':'id,name,dept,salary\n1,Asha,HR,42000\n2,Ravi,IT,55000\n3,Meera,IT,61000\n4,Sam,Sales,38000\n5,Lina,HR,47000\n6,Omar,Sales,52000\n','t.txt':'the cat sat on the mat\nThe Dog ran\n\nfoo  bar   baz\nhello world 42\nphone 98765-43210\nthe end\n','n.txt':'10\n9\n2\n33\n2\n10\n','kv.conf':'# settings\nport=80\nhost = localhost\n\n; note\nuser=admin\n[db]\nname=shop\n','two.txt':'a 1\nb 2\nc 3\n','one.txt':'a x\nb y\nd z\n','log':'10.0.0.1 GET /a 200 512\n10.0.0.2 GET /b 404 90\n10.0.0.1 POST /a 500 12\n10.0.0.3 GET /c 200 2048\n'};
+const mkst=()=>({fs:D({home:D({student:D(Object.fromEntries(Object.entries(files).map(([k,v])=>[k,F(v,0o644,'student')])),0o755,'student')}),tmp:D({},0o1777)}),users:{student:{uid:1000,home:'/home/student',groups:['student']},root:{uid:0,home:'/root',groups:['root']}}});
+const T=fs.readFileSync(process.argv[2],'utf8').split(/\n%%\n/).filter(x=>x.trim());let bad=0;
+for(const t of T){const dir=fs.mkdtempSync(path.join(os.tmpdir(),'ld'));for(const k in files)fs.writeFileSync(path.join(dir,k),files[k]);
+  const r=spawnSync('bash',['-c',t],{cwd:dir,encoding:'utf8',env:{PATH:process.env.PATH,LC_ALL:'C',HOME:dir,USER:'student'},timeout:5000});let e;try{const L=new Lab(mkst());L.S.env.HOME='/home/student';e=L.run(t)}catch(x){e={out:'CRASH '+x.stack.slice(0,300),err:'',code:-1}}
+  fs.rmSync(dir,{recursive:true});if(r.stdout!==e.out||r.status!==e.code){bad++;console.log('### '+t+'\n--real('+r.status+') '+JSON.stringify(r.stdout.slice(0,400))+' '+r.stderr.slice(0,150).trim()+'\n--ours('+e.code+') '+JSON.stringify(e.out.slice(0,400))+' '+e.err.slice(0,200).trim())}}
+console.log(`${T.length-bad}/${T.length} match`);

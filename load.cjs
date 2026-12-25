@@ -1,0 +1,2 @@
+const fs=require('fs'),p=require('path');const names=['core','commands','textools','exercises','lessons'].filter(f=>fs.existsSync(p.join(__dirname,'js',f+'.js')));
+module.exports=new Function(names.map(f=>fs.readFileSync(p.join(__dirname,'js',f+'.js'),'utf8')).join('\n')+';return{Lab,D,F,parse,CMDS,DOC,strip'+(names.includes('exercises')?',expected,EX,DATA,LESSONS,WHY,newLab,judge,TOPICS':'')+'}')();
